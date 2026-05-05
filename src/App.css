@@ -1,0 +1,148 @@
+/* ============================================================
+   MolChat — Styles
+   ============================================================ */
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  :root {
+    --bg-dark: #0a0a14;
+    --bg-panel: #12122a;
+    --bg-card: #1a1a3e;
+    --border: #2a2a5e;
+    --accent: #4f46e5;
+    --accent-light: #6366f1;
+    --text: #ffffff;
+    --text-muted: #888899;
+    --success: #4ECDC4;
+    --warning: #F7DC6F;
+    --error: #FF6B6B;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+  }
+  
+  #root {
+    height: 100vh;
+  }
+  
+  /* ── Layout ── */
+  .app-container {
+    display: flex;
+    height: 100vh;
+    gap: 8px;
+    padding: 8px;
+  }
+  
+  .viewer-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  
+  .viewer-wrapper {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f0f1a;
+    border: 1px solid var(--border);
+  }
+  
+  .chat-section {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 320px;
+  }
+  
+  .chat-wrapper {
+    flex: 1;
+    min-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  
+  /* ── Viewer overlays ── */
+  .viewer-overlay-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 6px;
+    color: #aaa;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    pointer-events: none;
+    z-index: 10;
+  }
+  
+  .viewer-empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #666;
+    pointer-events: none;
+    z-index: 10;
+  }
+  
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a5e;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a7e;
+  }
+  
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .app-container {
+      flex-direction: column;
+    }
+    .viewer-section {
+      height: 50vh;
+      flex: none;
+    }
+    .chat-section {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+    }
+  }
+  
+  /* ── Selection highlight animation ── */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(79, 70, 229, 0.3); }
+    50% { box-shadow: 0 0 15px rgba(79, 70, 229, 0.6); }
+  }
+  
+  /* ── Button hover effects ── */
+  button:active {
+    transform: scale(0.97);
+  }
+  
+  /* ── Input placeholder ── */
+  input::placeholder {
+    color: #555;
+  }
